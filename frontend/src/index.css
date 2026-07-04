@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #07080a;
+  --color-dark-surface: #0c0d12;
+  --color-dark-panel: #0f1117;
+  --color-dark-elevated: #14161e;
+  --color-dark-border: rgba(99, 102, 241, 0.08);
+  --color-dark-hover: rgba(255, 255, 255, 0.04);
+
+  --color-brand-cyan: #3b82f6;
+  --color-brand-purple: #6366f1;
+  --color-brand-neon: #22c55e;
+  --color-brand-amber: #f59e0b;
+  --color-brand-rose: #f43f5e;
+
+  --color-slate-850: #0f1119;
+  --color-slate-750: #1a1d29;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Base ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.25);
+  color: #fff;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ── Panels ── */
+.minimal-panel {
+  background: var(--color-dark-panel);
+  border-right: 1px solid var(--color-dark-border);
+}
+
+.minimal-card {
+  background: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.minimal-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Subtle hover ── */
+.subtle-hover {
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.subtle-hover:hover {
+  background-color: var(--color-dark-hover);
+}
+.subtle-hover:active {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Focus ring ── */
+.focus-ring:focus-within {
+  border-color: var(--color-brand-cyan);
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15);
+}
+
+/* ── Glass / Frosted panels ── */
+.glass-card {
+  background: linear-gradient(135deg, rgba(15, 17, 23, 0.9), rgba(12, 13, 18, 0.95));
+  border: 1px solid var(--color-dark-border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.15);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.glass-panel {
+  background: rgba(12, 13, 18, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 10px;
+}
+
+/* ── Glows ── */
+.glow-cyan {
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
+}
+.glow-border-cyan {
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.1);
+}
+
+/* ── Gradients ── */
+.gradient-brand {
+  background: linear-gradient(135deg, var(--color-brand-cyan), var(--color-brand-purple));
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-brand-cyan), var(--color-brand-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animations ── */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}
+
+/* ── Typography ── */
+.font-mono {
+  font-variant-ligatures: none;
+}
+
+/* ── Input placeholder ── */
+input::placeholder, textarea::placeholder {
+  color: rgba(148, 163, 184, 0.4);
+}
+
+/* ── Transitions ── */
+.transition-fast {
+  transition-duration: 0.1s;
+}
